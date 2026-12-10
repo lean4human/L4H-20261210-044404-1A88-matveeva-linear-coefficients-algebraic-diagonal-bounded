@@ -1,0 +1,123 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $d\\in\\mathbb{N}$ and $a_k,b_k\\in\\mathbb{Q}$ for $0\\le k\\le d$, with $a_k\\ne0$ for each of these indices.",
+      "id": "degree-one-coefficients",
+      "lean_fragment": "  ∀ (d : ℕ) (a b : Fin (d + 1) → ℚ),\n    (∀ i : Fin (d + 1), a i ≠ 0) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The initial values $s_0,\\ldots,s_{d-1}$ range over all rational tuples, and the conjecture concerns every sequence satisfying the recurrence.",
+      "id": "initial-values-and-sequence",
+      "lean_fragment": "    ∀ (initial : Fin d → ℚ) (s : ℕ → ℚ),\n      (∀ i : Fin d, s (i : ℕ) = initial i) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\sum_{k=0}^{d}(a_k n+b_k)s_{n-k}=0 \\qquad (n\\ge d).\n$$",
+      "id": "recurrence",
+      "lean_fragment": "      (∀ n : ℕ, d ≤ n →\n        (∑ k : Fin (d + 1), (a k * (n : ℚ) + b k) * s (n - (k : ℕ))) = 0) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For its generating series $S(x)=\\sum_{n\\ge0}s_nx^n$",
+      "id": "generating-series",
+      "lean_fragment": "      let S := PowerSeries.mk s",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "1. $S(x)$ is algebraic over $\\mathbb{Q}(x)$.",
+      "id": "algebraicity",
+      "lean_fragment": "def matveeva41Algebraic (S : PowerSeries ℚ) : Prop :=\n  ∃ P : Polynomial (Polynomial ℚ),\n    P ≠ 0 ∧ P.eval₂ Polynomial.coeToPowerSeries.ringHom S = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a rational function $R=P/Q$ in $m\\ge1$ variables, with $P,Q\\in\\mathbb{Q}[x_1,\\ldots,x_m]$ and $Q(0,\\ldots,0)\\ne0$, the diagonal of its Taylor expansion is\n$$\n\\operatorname{Diag}(R)(x)=\\sum_{n\\ge0}[x_1^n\\cdots x_m^n]R(x_1,\\ldots,x_m)\\,x^n.\n$$",
+      "id": "rational-diagonal",
+      "lean_fragment": "def matveeva41RationalDiagonal (S : PowerSeries ℚ) : Prop :=\n  ∃ m : ℕ, 0 < m ∧\n    ∃ (P Q : MvPolynomial (Fin m) ℚ) (F : MvPowerSeries (Fin m) ℚ),\n      MvPolynomial.constantCoeff Q ≠ 0 ∧\n      Q.toMvPowerSeries * F = P.toMvPowerSeries ∧\n      ∀ n : ℕ, PowerSeries.coeff n S =\n        MvPowerSeries.coeff (Finsupp.equivFunOnFinite.symm (fun _ : Fin m => n)) F",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Global boundedness means that there exists a single $C\\in\\mathbb{Z}\\setminus\\{0\\}$ with $C^n s_n\\in\\mathbb{Z}$ for every $n\\ge1$",
+      "id": "almost-integral-scaling",
+      "lean_fragment": "  (∃ C : ℤ, C ≠ 0 ∧ ∀ n : ℕ, 1 ≤ n →\n    ∃ k : ℤ, (C : ℚ) ^ n * s n = (k : ℚ)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "there exists a real $\\rho>0$ such that $\\sum_{n=0}^{\\infty}s_nz^n$ converges for every $z\\in\\mathbb{C}$ with $|z|<\\rho$.",
+      "id": "positive-complex-radius",
+      "lean_fragment": "  (∃ R : ℝ, 0 < R ∧ ∀ z : ℂ, ‖z‖ < R →\n    Summable (fun n : ℕ => (s n : ℂ) * z ^ n))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For its generating series $S(x)=\\sum_{n\\ge0}s_nx^n$, the following three conditions are equivalent.\n\n1. $S(x)$ is algebraic over $\\mathbb{Q}(x)$.\n2. $S(x)$ is the diagonal of a rational function over $\\mathbb{Q}$ in finitely many variables.\n3. $S(x)$ is globally bounded.",
+      "id": "three-way-equivalence",
+      "lean_fragment": "      (matveeva41Algebraic S ↔ matveeva41RationalDiagonal S) ∧\n        (matveeva41RationalDiagonal S ↔ matveeva41GloballyBounded s)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-f4570106362ec732edc5e3ce06eaff8576f8686f",
+  "reading": {
+    "en": {
+      "contribution": "The target states the three-way equivalence for every natural order, every rational coefficient family of exact degree one, and every compatible rational sequence.",
+      "credit": "Anastasia Matveeva proposed Conjecture 4.1. The paper cites Furstenberg and Christol for the two forward implications and uses André’s theorem for the reverse implication in the stated first-order and second-order ranges.",
+      "motivation": "The conjecture asks whether arithmetic scaling and local complex convergence force algebraicity for generating series of degree-one recurrences.",
+      "statement": "Let $d\\in\\mathbb{N}$ and $a_k,b_k\\in\\mathbb{Q}$ for $0\\le k\\le d$, with $a_k\\ne0$ for each of these indices. Let $(s_n)_{n\\ge0}$ be any rational sequence satisfying\n$$\n\\sum_{k=0}^{d}(a_k n+b_k)s_{n-k}=0 \\qquad (n\\ge d).\n$$\nFor its generating series $S(x)=\\sum_{n\\ge0}s_nx^n$, the following three conditions are equivalent.\n\n1. $S(x)$ is algebraic over $\\mathbb{Q}(x)$.\n2. $S(x)$ is the diagonal of a rational function over $\\mathbb{Q}$ in finitely many variables.\n3. $S(x)$ is globally bounded.",
+      "title": "Matveeva’s Conjecture 4.1 on Algebraicity, Diagonals, and Global Boundedness"
+    },
+    "zh": {
+      "contribution": "冻结命题涵盖任意自然数阶、任意有理系数及每条相容有理数列，刻画代数性、有理对角线表示和全局有界性的三方等价。",
+      "credit": "猜想 4.1 由 Anastasia Matveeva 提出。论文引用 Furstenberg 和 Christol 的结果给出两个正向蕴含，并利用 André 的定理处理所述一阶范围和二阶子类中的反向蕴含。",
+      "motivation": "对系数均为一次多项式的递推，猜想询问整性缩放和局部复收敛能否保证生成级数的代数性。",
+      "statement": "设 $d\\in\\mathbb{N}$。对每个 $0\\le k\\le d$，取 $a_k,b_k\\in\\mathbb{Q}$ 且 $a_k\\ne0$。设 $(s_n)_{n\\ge0}$ 为任意满足下式的有理数列。\n$$\n\\sum_{k=0}^{d}(a_k n+b_k)s_{n-k}=0 \\qquad (n\\ge d).\n$$\n对生成级数 $S(x)=\\sum_{n\\ge0}s_nx^n$，下列三个条件等价。\n\n1. $S(x)$ 在 $\\mathbb{Q}(x)$ 上代数。\n2. $S(x)$ 是某个系数在 $\\mathbb{Q}$ 中的多元有理函数的对角线级数，其中变量个数有限。\n3. $S(x)$ 全局有界。",
+      "title": "Matveeva 猜想 4.1：一次系数递推的代数性、对角线表示与全局有界性"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-044404-1A88-matveeva-linear-coefficients-algebraic-diagonal-bounded",
+  "review_scope": {
+    "boundary_cases": "The initial tuple is empty at d=0, the recurrence starts at n=d, a leading coefficient may vanish at a particular n, and the integral scaling condition starts at n=1.",
+    "correspondence": {
+      "conclusion": "The two biconditionals identify algebraicity over ℚ(x), being a rational Taylor diagonal and global boundedness for the generating series associated with s.",
+      "correspondence": "The formal series constructor uses precisely the coefficients s_n. Clearing polynomial denominators, extracting equal multivariate exponents, and combining a single integral scaling with complex summability implement the three conditions.",
+      "definitions": "Definition 1.1 gives rational polynomial coefficients, Definitions 1.4–1.5 give global boundedness, and Definition 3.1 and Propositions 3.2–3.3 identify rational Taylor diagonals.",
+      "hypotheses": "All slopes are nonzero for 0≤k≤d, with rational slopes, intercepts and sequence terms. The homogeneous recurrence holds at every n≥d. The initial tuple records the first d entries of each admissible sequence.",
+      "reviewer": "site-review-5wA4eNuSwACse1n6M-nUVir8jSyNH6GlGVvYBXSgJ8Y",
+      "scope": "The target retains all natural orders in Conjecture 4.1. The reverse implication in the paper is treated in the specified first-order range and second-order subclass.",
+      "source_statement": "Anastasia Matveeva, arXiv:2511.02121v1, §4, printed and PDF page 10, Conjecture 4.1 and the immediately following paragraph."
+    },
+    "dependencies": "Mathlib provides the polynomial embedding, formal power series, coefficient operations, complex norm and summability. The paper citations provide mathematical provenance.",
+    "domains": "Order and coefficient indices are natural. Recurrence scalars and formal coefficients are rational. The scale is an integer, and the real radius defines a complex disk.",
+    "nonvacuity": "The recurrence of order one with coefficients n and −n admits s_n=1 at every index. Its geometric generating series has all three properties.",
+    "preparer": "site-publication-f4570106362ec732edc5e3ce06eaff8576f8686f",
+    "reviewer": "site-review-5wA4eNuSwACse1n6M-nUVir8jSyNH6GlGVvYBXSgJ8Y",
+    "source_sha256": "56edb9c1ad8371dbc41ac141911191b7048c1f5d6c717d548ebb7195a93f80ce",
+    "target_digest": "b618e5b3d74fefddd29adac49707167f98b288bc36e4fae81aabeb24eca11aff"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Anastasia Matveeva"
+    ],
+    "locator": "§4, Conjecture 4.1 and the immediately following paragraph, printed and PDF p. 10.",
+    "path": "README.md",
+    "prior_credit": "Matveeva states the three-way equivalence. The implication from algebraicity to a rational diagonal is Furstenberg’s theorem (Proposition 3.2), and the implication from a rational diagonal to global boundedness is quoted from Christol (Proposition 3.3). The paper uses André’s theorem for the reverse implication from global boundedness to algebraicity in the first-order case of (3.1) and in the second-order subclass described in §4.2. It records the general case as unsolved.",
+    "revision": "f4570106362ec732edc5e3ce06eaff8576f8686f",
+    "sha256": "56edb9c1ad8371dbc41ac141911191b7048c1f5d6c717d548ebb7195a93f80ce"
+  },
+  "source_digest": "56edb9c1ad8371dbc41ac141911191b7048c1f5d6c717d548ebb7195a93f80ce",
+  "sources": {
+    "README.md": {
+      "sha256": "56edb9c1ad8371dbc41ac141911191b7048c1f5d6c717d548ebb7195a93f80ce"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.Complex.Basic\nimport Mathlib.Analysis.SpecificLimits.Normed\nimport Mathlib.RingTheory.PowerSeries.Basic\n\nopen scoped BigOperators\n\n/-- A nonzero polynomial in the series variable with coefficients in `ℚ[x]`\nannihilates the series. This is algebraicity over `ℚ(x)`. -/\ndef matveeva41Algebraic (S : PowerSeries ℚ) : Prop :=\n  ∃ P : Polynomial (Polynomial ℚ),\n    P ≠ 0 ∧ P.eval₂ Polynomial.coeToPowerSeries.ringHom S = 0\n\n/-- Take the coefficients with all exponents equal from the Taylor series\nof a rational function in a positive finite number of variables. -/\ndef matveeva41RationalDiagonal (S : PowerSeries ℚ) : Prop :=\n  ∃ m : ℕ, 0 < m ∧\n    ∃ (P Q : MvPolynomial (Fin m) ℚ) (F : MvPowerSeries (Fin m) ℚ),\n      MvPolynomial.constantCoeff Q ≠ 0 ∧\n      Q.toMvPowerSeries * F = P.toMvPowerSeries ∧\n      ∀ n : ℕ, PowerSeries.coeff n S =\n        MvPowerSeries.coeff (Finsupp.equivFunOnFinite.symm (fun _ : Fin m => n)) F\n\n/-- Almost integrality concerns positive indices. Convergence concerns\nthe whole series on a complex disk of positive radius. -/\ndef matveeva41GloballyBounded (s : ℕ → ℚ) : Prop :=\n  (∃ C : ℤ, C ≠ 0 ∧ ∀ n : ℕ, 1 ≤ n →\n    ∃ k : ℤ, (C : ℚ) ^ n * s n = (k : ℚ)) ∧\n  (∃ R : ℝ, 0 < R ∧ ∀ z : ℂ, ‖z‖ < R →\n    Summable (fun n : ℕ => (s n : ℂ) * z ^ n))\n\ndef wishpool_target_prop : Prop :=\n  ∀ (d : ℕ) (a b : Fin (d + 1) → ℚ),\n    (∀ i : Fin (d + 1), a i ≠ 0) →\n    ∀ (initial : Fin d → ℚ) (s : ℕ → ℚ),\n      (∀ i : Fin d, s (i : ℕ) = initial i) →\n      (∀ n : ℕ, d ≤ n →\n        (∑ k : Fin (d + 1), (a k * (n : ℚ) + b k) * s (n - (k : ℕ))) = 0) →\n      let S := PowerSeries.mk s\n      (matveeva41Algebraic S ↔ matveeva41RationalDiagonal S) ∧\n        (matveeva41RationalDiagonal S ↔ matveeva41GloballyBounded s)\n",
+    "state": "preparing",
+    "target_digest": "b618e5b3d74fefddd29adac49707167f98b288bc36e4fae81aabeb24eca11aff"
+  },
+  "target_id": "proposition"
+}

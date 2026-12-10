@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The nonzero slope requirement includes a₀ and a_d at every order. A linear coefficient can still evaluate to zero at a natural index.",
+      "clause": "degree-one-coefficients",
+      "conclusion": "The binders implement the complete coefficient domain for the equivalence claimed in Conjecture 4.1.",
+      "definitions": "Fin (d + 1) records the positions 0 through d inclusive. Each position has one rational slope and one rational intercept.",
+      "dependencies": "Definition 1.1 supplies the rational coefficient ring for the polynomials. The target uses finite natural indices for their positions.",
+      "hypotheses": "Every slope is nonzero, making each polynomial exactly degree one in n. The intercepts range freely over the rationals.",
+      "nonvacuity": "The recurrence of order one with coefficients n and −n admits s_n=1 at every index.",
+      "quantifiers": "The order d is universal and the two coefficient families range over all rational functions on Fin (d + 1).",
+      "scope_and_credit": "Matveeva specifies these coefficients in Conjecture 4.1. The exclusions on b₀ in §§4.1–4.2 apply to their respective cases.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The tuple is empty for d=0. When a leading coefficient vanishes, some tuples can be incompatible or admit multiple sequences.",
+      "clause": "initial-values-and-sequence",
+      "conclusion": "Every sequence compatible with the initial values and recurrence is included in the scope of the equivalences.",
+      "definitions": "The tuple is the restriction of s to positions 0 through d−1. Every sequence has exactly one such restriction.",
+      "dependencies": "Lean uses a rational-valued function on Fin d and coerces its indices to ℕ to read the initial segment.",
+      "hypotheses": "Each initial value is identified with the corresponding s value. The recurrence hypothesis separately governs the later indices.",
+      "nonvacuity": "The zero sequence gives a compatible tuple for any coefficient data. The constant nonzero sequence gives a compatible example at positive order.",
+      "quantifiers": "Both the rational tuple indexed by Fin d and the rational sequence indexed by ℕ are universally quantified.",
+      "scope_and_credit": "The paper quantifies sequences satisfying the recurrence. Explicitly naming their initial tuples preserves that domain.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=d the last summand uses s₀. At d=0 there is a single summand and the recurrence starts at n=0.",
+      "clause": "recurrence",
+      "conclusion": "This hypothesis expresses the homogeneous recurrence with right-hand side zero at every index where all listed terms are defined.",
+      "definitions": "Each summand is the rational number a_k n+b_k multiplied by the term s indexed by n−k.",
+      "dependencies": "A finite sum, rational coercion of n, and natural subtraction express the displayed recurrence with no need to divide by its leading coefficient.",
+      "hypotheses": "For each summand k≤d≤n, so the Lean natural subtraction agrees with the ordinary nonnegative index n−k.",
+      "nonvacuity": "The recurrence of order one with coefficients n and −n admits s_n=1 at every index. The two summands cancel for every n≥1.",
+      "quantifiers": "The equation holds at every natural n with d≤n. The sum includes one term for each position k from 0 through d.",
+      "scope_and_credit": "The index n≥d makes the unshifted recurrence of Conjecture 4.1 precise, as illustrated by n≥2 in equation (2.1).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The term of degree zero is included and carries the rational value s₀.",
+      "clause": "generating-series",
+      "conclusion": "The first two predicates apply to that series and the global boundedness predicate uses its coefficients.",
+      "definitions": "PowerSeries.mk s is the formal series over ℚ with coefficient s_n at degree n.",
+      "dependencies": "Mathlib supplies the formal power series constructor. The complex summability property uses the same rational coefficient sequence.",
+      "hypotheses": "The preceding hypotheses constrain s. The generating series can be formed formally for every such s.",
+      "nonvacuity": "A sequence of ones gives the formal geometric series with constant coefficient one.",
+      "quantifiers": "The series S is determined by the chosen sequence and uses the coefficient at each natural-number index.",
+      "scope_and_credit": "The generating series in the paper is defined between the recurrence and the three equivalence conditions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Nonzero polynomial denominators can be cleared in the containing Laurent series field, including denominators that vanish at zero.",
+      "clause": "algebraicity",
+      "conclusion": "Evaluation at S is required to give zero, implementing the algebraicity clause in item 1.",
+      "definitions": "A polynomial over ℚ[x] that vanishes at S gives algebraicity over ℚ(x), and clearing denominators gives the reverse translation.",
+      "dependencies": "The representation uses Mathlib polynomial evaluation and the polynomial embedding into formal power series.",
+      "hypotheses": "The polynomial relation is nonzero. Its coefficients map into the formal series ring through the polynomial embedding.",
+      "nonvacuity": "The geometric series satisfies the nonzero polynomial relation (1−x)Y−1=0.",
+      "quantifiers": "Algebraicity asserts existence of a nonzero polynomial relation in the series variable, for the selected S.",
+      "scope_and_credit": "Matveeva lists algebraicity as item 1. Furstenberg’s theorem in Proposition 3.2 supplies the rational diagonal implication.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The all-zero exponent vector gives the constant term. One variable is allowed, as is a zero numerator.",
+      "clause": "rational-diagonal",
+      "conclusion": "For every n, the coefficient of degree n in S is the coefficient in F at the constant exponent vector of value n.",
+      "definitions": "The formal Taylor expansion is given by QF=P for a denominator with nonzero constant term. Diagonal coefficients have equal exponents.",
+      "dependencies": "The target uses multivariate polynomials and formal series. Invertibility of Q gives a unique F satisfying QF=P.",
+      "hypotheses": "The dimension is positive, both polynomials have rational coefficients, and their common variable set is Fin m.",
+      "nonvacuity": "The geometric series is a one-variable rational function with denominator 1−x, whose constant term is one.",
+      "quantifiers": "The finite dimension, numerator, denominator and Taylor series are existential. The diagonal coefficient equality holds for every natural n.",
+      "scope_and_credit": "Definition 3.1 fixes the equal exponents. Propositions 3.2–3.3 identify the rational functions intended by item 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Negative C is allowed. The constant term is outside the test, as in the condition on f(Cx)−f(0).",
+      "clause": "almost-integral-scaling",
+      "conclusion": "The criterion supplies the arithmetic conjunct in global boundedness through the scaled nonconstant coefficients.",
+      "definitions": "The equality in ℚ states that Cⁿs_n is the rational image of an integer, agreeing with the coefficient criterion for almost integrality.",
+      "dependencies": "The criterion uses rational powers and multiplication and the integer inclusion into ℚ.",
+      "hypotheses": "C is a nonzero integer and the integrality test applies to all natural indices at least one.",
+      "nonvacuity": "An integer coefficient sequence meets the scaling test with C=1 and witnesses equal to its terms.",
+      "quantifiers": "A single scale C is chosen before the universal positive index n. An integer witness is then chosen for each n.",
+      "scope_and_credit": "Definition 1.4 supplies the coefficient criterion explicitly. Definition 1.5 includes it in global boundedness.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The point z=0 belongs to the open disk. Its circumference is outside the quantified range.",
+      "clause": "positive-complex-radius",
+      "conclusion": "This analytic conjunct combines with almost integrality to give the whole global boundedness condition of item 3.",
+      "definitions": "The series has complex terms given by the rational coefficients coerced to ℂ and multiplied by the corresponding powers of z.",
+      "dependencies": "Complex norm and summability of a series over natural indices are supplied by Mathlib.",
+      "hypotheses": "The disk uses a strict norm inequality. The Summable predicate runs over all natural indices starting at zero.",
+      "nonvacuity": "The series with all coefficients one converges at each argument with complex norm less than one.",
+      "quantifiers": "There exists a real radius greater than zero. The summability requirement applies to every complex argument strictly inside that disk.",
+      "scope_and_credit": "Definition 1.5 requires a nonzero radius of complex convergence together with almost integrality.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The scope includes the zero sequence, order zero and leading-coefficient zeros when the stated hypotheses hold.",
+      "clause": "three-way-equivalence",
+      "conclusion": "The pair of biconditionals gives the three-way equivalence. Given A⇒D and D⇒G, the remaining implication G⇒A closes the cycle.",
+      "definitions": "For algebraicity A, rational diagonality D and global boundedness G, the target asserts (A ↔ D) ∧ (D ↔ G).",
+      "dependencies": "The conclusion is expressed directly with the three predicates and propositional equivalence. The literature supplies provenance for known implications.",
+      "hypotheses": "The same recurrence and initial data govern both biconditionals, with all three properties using the same generating coefficients.",
+      "nonvacuity": "The admissible constant sequence s_n=1 has all three properties through its geometric generating series.",
+      "quantifiers": "The biconditionals are asserted under the same universal choices of order, coefficients, initial values and compatible sequence.",
+      "scope_and_credit": "Matveeva states the equivalence. Furstenberg and Christol give the forward chain and André’s theorem is used for the restricted reverse results.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f6f09bcfaef7196ddc29ec541e493b20c8685b0d3f4eb3144e1325ce9462d642",
+  "repository": "lean4human/L4H-20261210-044404-1A88-matveeva-linear-coefficients-algebraic-diagonal-bounded",
+  "reviewer_operation": "site-review-5wA4eNuSwACse1n6M-nUVir8jSyNH6GlGVvYBXSgJ8Y",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen statement and definitions cover the rational recurrence of arbitrary natural order and each compatible solution. The clause anchors account for the coefficient hypotheses, initial segment, recurrence and generating series, followed by algebraicity, rational Taylor diagonality and both parts of global boundedness. The two biconditionals express all directions of Conjecture 4.1. The paper’s partial results and its independent second-order parameter assertion have their own source locations.",
+  "source_digest": "56edb9c1ad8371dbc41ac141911191b7048c1f5d6c717d548ebb7195a93f80ce",
+  "target_id": "proposition"
+}
