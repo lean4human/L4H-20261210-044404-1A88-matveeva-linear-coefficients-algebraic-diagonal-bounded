@@ -24,6 +24,30 @@
           "value": "这个猜想询问，对任意阶且每个系数都恰为一次多项式的线性齐次递推，生成级数的全局有界性是否足以推出代数性。"
         }
       },
+      "review": {
+        "boundary_cases": "The initial tuple is empty at d=0, the recurrence starts at n=d, a leading coefficient may vanish at a particular n, and the integral scaling condition starts at n=1.",
+        "correspondence": {
+          "conclusion": "The two biconditionals identify algebraicity over ℚ(x), being a rational Taylor diagonal and global boundedness for the generating series associated with s.",
+          "correspondence": "The formal series constructor uses precisely the coefficients s_n. Clearing polynomial denominators, extracting equal multivariate exponents, and combining a single integral scaling with complex summability implement the three conditions.",
+          "definitions": "Definition 1.1 gives rational polynomial coefficients, Definitions 1.4–1.5 give global boundedness, and Definition 3.1 and Propositions 3.2–3.3 identify rational Taylor diagonals.",
+          "hypotheses": "All slopes are nonzero for 0≤k≤d, with rational slopes, intercepts and sequence terms. The homogeneous recurrence holds at every n≥d. The initial tuple records the first d entries of each admissible sequence.",
+          "reviewer": "site-review-5wA4eNuSwACse1n6M-nUVir8jSyNH6GlGVvYBXSgJ8Y",
+          "scope": "The target retains all natural orders in Conjecture 4.1. The reverse implication in the paper is treated in the specified first-order range and second-order subclass.",
+          "source_statement": "Anastasia Matveeva, arXiv:2511.02121v1, §4, printed and PDF page 10, Conjecture 4.1 and the immediately following paragraph."
+        },
+        "dependencies": "Mathlib provides the polynomial embedding, formal power series, coefficient operations, complex norm and summability. The paper citations provide mathematical provenance.",
+        "domains": "Order and coefficient indices are natural. Recurrence scalars and formal coefficients are rational. The scale is an integer, and the real radius defines a complex disk.",
+        "evidence": {
+          "audit_sha256": "493b9a781cfe9df5219c9f84e8aa3fa5ac8e069c885209a785b819f135efaa7e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f6f09bcfaef7196ddc29ec541e493b20c8685b0d3f4eb3144e1325ce9462d642"
+        },
+        "nonvacuity": "The recurrence of order one with coefficients n and −n admits s_n=1 at every index. Its geometric generating series has all three properties.",
+        "preparer": "site-publication-f4570106362ec732edc5e3ce06eaff8576f8686f",
+        "reviewer": "site-review-5wA4eNuSwACse1n6M-nUVir8jSyNH6GlGVvYBXSgJ8Y",
+        "source_sha256": "56edb9c1ad8371dbc41ac141911191b7048c1f5d6c717d548ebb7195a93f80ce",
+        "target_digest": "b618e5b3d74fefddd29adac49707167f98b288bc36e4fae81aabeb24eca11aff"
+      },
       "source": {
         "authors": [
           "Anastasia Matveeva"
@@ -34,7 +58,7 @@
         "revision": "f4570106362ec732edc5e3ce06eaff8576f8686f",
         "sha256": "56edb9c1ad8371dbc41ac141911191b7048c1f5d6c717d548ebb7195a93f80ce"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "b618e5b3d74fefddd29adac49707167f98b288bc36e4fae81aabeb24eca11aff"
     }
   }
