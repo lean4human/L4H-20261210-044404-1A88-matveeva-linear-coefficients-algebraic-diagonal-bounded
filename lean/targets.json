@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-044404-1A88-matveeva-linear-coefficients-algebraic-diagonal-bounded",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $d\\in\\mathbb{N}$ and $a_k,b_k\\in\\mathbb{Q}$ for $0\\le k\\le d$, with $a_k\\ne0$ for each of these indices. Let $(s_n)_{n\\ge0}$ be any rational sequence satisfying\n$$\n\\sum_{k=0}^{d}(a_k n+b_k)s_{n-k}=0 \\qquad (n\\ge d).\n$$\nFor its generating series $S(x)=\\sum_{n\\ge0}s_nx^n$, the following three conditions are equivalent.\n\n1. $S(x)$ is algebraic over $\\mathbb{Q}(x)$.\n2. $S(x)$ is the diagonal of a rational function over $\\mathbb{Q}$ in finitely many variables.\n3. $S(x)$ is globally bounded.",
+          "title": "Matveeva’s Conjecture 4.1 on Algebraicity, Diagonals, and Global Boundedness",
+          "value": "The conjecture asks whether the arithmetic condition of global boundedness forces algebraicity for generating series of homogeneous recurrences of arbitrary order whose coefficients all have degree one."
+        },
+        "zh": {
+          "statement": "设 $d\\in\\mathbb{N}$。对每个 $0\\le k\\le d$，取 $a_k,b_k\\in\\mathbb{Q}$ 且 $a_k\\ne0$。设 $(s_n)_{n\\ge0}$ 为任意满足下式的有理数列。\n$$\n\\sum_{k=0}^{d}(a_k n+b_k)s_{n-k}=0 \\qquad (n\\ge d).\n$$\n对生成级数 $S(x)=\\sum_{n\\ge0}s_nx^n$，下列三个条件等价。\n\n1. $S(x)$ 在 $\\mathbb{Q}(x)$ 上代数。\n2. $S(x)$ 是某个系数在 $\\mathbb{Q}$ 中的多元有理函数的对角线级数，其中变量个数有限。\n3. $S(x)$ 全局有界。",
+          "title": "Matveeva 猜想 4.1：一次系数递推的代数性、对角线表示与全局有界性",
+          "value": "这个猜想询问，对任意阶且每个系数都恰为一次多项式的线性齐次递推，生成级数的全局有界性是否足以推出代数性。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Anastasia Matveeva"
+        ],
+        "locator": "§4, Conjecture 4.1 and the immediately following paragraph, printed and PDF p. 10.",
+        "path": "README.md",
+        "prior_credit": "Matveeva states the three-way equivalence. The implication from algebraicity to a rational diagonal is Furstenberg’s theorem (Proposition 3.2), and the implication from a rational diagonal to global boundedness is quoted from Christol (Proposition 3.3). The paper uses André’s theorem for the reverse implication from global boundedness to algebraicity in the first-order case of (3.1) and in the second-order subclass described in §4.2. It records the general case as unsolved.",
+        "revision": "f4570106362ec732edc5e3ce06eaff8576f8686f",
+        "sha256": "56edb9c1ad8371dbc41ac141911191b7048c1f5d6c717d548ebb7195a93f80ce"
+      },
+      "state": "preparing",
+      "target_digest": "b618e5b3d74fefddd29adac49707167f98b288bc36e4fae81aabeb24eca11aff"
+    }
+  }
 }
